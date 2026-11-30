@@ -2,9 +2,11 @@
    tokens through the utility classes on the markup, so a child theme restyles the page
    by changing tokens. Rules for one layout are scoped by its .ncp-layout-<slug> class. */
 
-/* Shared colours. --ncp-on-brand is the text colour for the brand background: dark on a light
-   brand, white on a dark one (OKLCH lightness 0.6 is the switch point). The surface and text
-   chains keep buttons solid on a theme that defines no surface token. */
+/* Shared colours. --ncp-on-brand is the text colour for the brand background: black or white,
+   whichever has the higher contrast. White and black contrast equally at relative luminance
+   (xyz-d65 y) of about 0.179, so y + 0.321 rounds to 0 below it and to 1 above. OKLCH lightness
+   is no substitute: its switch point does not match where white stops reaching 4.5:1.
+   The surface and text chains keep buttons solid on a theme that defines no surface token. */
 .nera-credit-page {
 	--ncp-on-brand: #fff;
 	--ncp-surface: var(--color-surface, var(--color-background, #fff));
@@ -12,9 +14,9 @@
 	--ncp-accent-ink: var(--ncp-text);
 }
 
-@supports (color: oklch(from red round(1.1 - l) 0 0)) {
+@supports (color: oklch(from color(from red xyz-d65 calc(1 - round(y + 0.321)) calc(1 - round(y + 0.321)) calc(1 - round(y + 0.321))) round(l) 0 0)) {
 	.nera-credit-page {
-		--ncp-on-brand: oklch(from var(--color-primary) round(1.1 - l) 0 0);
+		--ncp-on-brand: oklch(from color(from var(--color-primary) xyz-d65 calc(1 - round(y + 0.321)) calc(1 - round(y + 0.321)) calc(1 - round(y + 0.321))) round(l) 0 0);
 		/* A greyscale text colour with no hue, so mixing keeps the brand hue. */
 		--ncp-accent-ink: oklch(from var(--ncp-text) l 0 none);
 	}
