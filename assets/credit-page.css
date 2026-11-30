@@ -2,6 +2,21 @@
    tokens through the utility classes on the markup, so a child theme restyles the page
    by changing tokens. Rules for one layout are scoped by its .ncp-layout-<slug> class. */
 
+/* Shared colours. --ncp-on-brand is the text colour for the brand background: dark on a light
+   brand, white on a dark one (OKLCH lightness 0.6 is the switch point). The surface and text
+   chains keep buttons solid on a theme that defines no surface token. */
+.nera-credit-page {
+	--ncp-on-brand: #fff;
+	--ncp-surface: var(--color-surface, var(--color-background, #fff));
+	--ncp-text: var(--color-text-primary, #111);
+}
+
+@supports (color: oklch(from red round(1.1 - l) 0 0)) {
+	.nera-credit-page {
+		--ncp-on-brand: oklch(from var(--color-primary) round(1.1 - l) 0 0);
+	}
+}
+
 .nera-credit-page .ncp-wrap {
 	width: min(80rem, 100% - 2rem);
 	margin-inline: auto;
@@ -355,19 +370,20 @@
 }
 
 /* Statement: full-bleed brand hero, ruled rows, tinted Questions band, dark CTA band.
-   The hero text sits on the brand colour, so it takes the CTA text colour (white by default). */
+   The hero text sits on the brand colour, so it takes the CTA text colour, or the derived
+   on-brand colour when none is set. */
 .ncp-layout-statement .ncp-hero {
 	padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 7vw, 6rem);
 }
 
 .ncp-layout-statement .ncp-hero,
 .ncp-layout-statement .ncp-hero * {
-	color: var(--ncp-cta-text, #fff);
+	color: var(--ncp-cta-text, var(--ncp-on-brand));
 }
 
 .ncp-layout-statement .ncp-hero__badge {
 	margin-bottom: 1.5rem;
-	border: 1px solid color-mix(in srgb, var(--ncp-cta-text, #fff) 40%, transparent);
+	border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .ncp-layout-statement .ncp-hero__badge::before {
@@ -381,11 +397,8 @@
 	letter-spacing: -0.035em;
 }
 
-/* The last heading line is an outline: transparent fill, stroke in the hero text colour. */
 .ncp-layout-statement .ncp-hero__title .text-primary {
 	display: block;
-	color: transparent;
-	-webkit-text-stroke: 1.5px var(--ncp-cta-text, #fff);
 }
 
 .ncp-layout-statement .ncp-hero__intro {
@@ -461,6 +474,7 @@
 
 .ncp-layout-statement .ncp-cta {
 	padding-block: clamp(3rem, 7vw, 5.5rem);
+	background-color: var(--color-background-dark, #141414);
 	text-align: center;
 }
 
@@ -471,6 +485,13 @@
 
 .ncp-layout-statement .ncp-cta__text p {
 	margin: 0.75rem 0 0;
+}
+
+/* No :hover qualifier, so this also beats the bundle's hover:bg-surface/90, which is
+   transparent when the theme defines no surface token. */
+.ncp-layout-statement .ncp-cta .ncp-btn--primary {
+	background-color: var(--ncp-surface);
+	color: var(--ncp-text);
 }
 
 .ncp-layout-statement .ncp-cta__actions {
