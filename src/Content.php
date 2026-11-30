@@ -21,7 +21,7 @@ final class Content {
 	/**
 	 * Fields that show their default when saved blank, so the page never loses them.
 	 */
-	const REQUIRED = array( 'hero_heading', 'seo_title', 'seo_description' );
+	const REQUIRED = array( 'hero_heading', 'seo_title', 'seo_description', 'privacy_heading', 'privacy_text', 'privacy_link_label' );
 
 	/**
 	 * Registered layouts in picker order: slug => name and thumbnail file in assets/layout-thumbs/.
@@ -106,6 +106,9 @@ final class Content {
 			'credit_text'         => '',
 			'credit_badge_label'  => '',
 			'credit_url'          => '',
+			'privacy_heading'     => 'Who built this website.',
+			'privacy_text'        => 'This website was designed and built by {Link}. You can read more on our website credits page.',
+			'privacy_link_label'  => 'Nera Marketing',
 		);
 	}
 

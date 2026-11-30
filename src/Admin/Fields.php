@@ -35,6 +35,7 @@ final class Fields {
 	public static function register_hooks() {
 		add_action( 'acf/init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'hide_menu' ), 999 );
+		add_filter( 'acf/validate_value/key=field_ncp_privacy_text', array( __CLASS__, 'validate_privacy_text' ), 10, 2 );
 		add_filter( 'acf/validate_value/key=field_ncp_case_study_url', array( __CLASS__, 'validate_case_study_url' ), 10, 2 );
 		add_filter( 'acf/validate_value/key=field_ncp_credit_url', array( __CLASS__, 'validate_credit_url' ), 10, 2 );
 		add_filter( 'acf/validate_value/key=field_ncp_color_primary', array( __CLASS__, 'validate_color' ), 10, 2 );
@@ -117,6 +118,15 @@ final class Fields {
 		$hides        = __( 'Leave blank to hide it on the page.', 'nera-credit-page' );
 		$eyebrow      = __( 'Eyebrow', 'nera-credit-page' );
 		$eyebrow_help = __( 'Small label above the heading. Leave blank to hide it.', 'nera-credit-page' );
+		$privacy_on   = array(
+			array(
+				array(
+					'field'    => 'field_ncp_privacy_credit',
+					'operator' => '==',
+					'value'    => '1',
+				),
+			),
+		);
 
 		$fields = array(
 			self::tab( 'settings', __( 'Settings', 'nera-credit-page' ) ),
@@ -125,7 +135,7 @@ final class Fields {
 				'label'   => '',
 				'name'    => '',
 				'type'    => 'message',
-				'message' => __( '{Client} in any field is replaced with the client name. A blank badge, address, eyebrow, heading, paragraph or link label hides it on the page; a blank main heading, page title or meta description shows the default one. Questions with no rows hide the Questions section, and a row missing its question or answer is not shown. The Questions intro, CTA and Credit bar fields are empty by default, so they stay hidden until filled.', 'nera-credit-page' ),
+				'message' => __( '{Client} in any field is replaced with the client name. A blank badge, address, eyebrow, heading, paragraph or link label hides it on the page; a blank main heading, page title, meta description or privacy section field shows the default one. Questions with no rows hide the Questions section, and a row missing its question or answer is not shown. The Questions intro, CTA and Credit bar fields are empty by default, so they stay hidden until filled.', 'nera-credit-page' ),
 			),
 			array(
 				'key'           => 'field_ncp_enabled',
@@ -154,7 +164,7 @@ final class Fields {
 				'label'         => __( 'Add credit section to privacy policy', 'nera-credit-page' ),
 				'name'          => 'ncp_privacy_credit',
 				'type'          => 'true_false',
-				'instructions'  => __( 'On: the privacy policy page ends with a short section linking to the credit page, unless its content already links there. Works only while "Enable credit page" is on.', 'nera-credit-page' ),
+				'instructions'  => __( 'On: the privacy policy page ends with a short section linking to the credit page, unless its content already links there or has a heading matching the section heading. Works only while "Enable credit page" is on.', 'nera-credit-page' ),
 				'default_value' => 0,
 				'ui'            => 1,
 			),
@@ -165,6 +175,21 @@ final class Fields {
 				'type'      => 'message',
 				'message'   => '',
 				'new_lines' => '',
+			),
+			array_merge(
+				self::copy( 'privacy_heading', __( 'Privacy section heading', 'nera-credit-page' ), 'text', __( 'Leave blank to use the default.', 'nera-credit-page' ) ),
+				array( 'conditional_logic' => $privacy_on )
+			),
+			array_merge(
+				self::copy( 'privacy_text', __( 'Privacy section text', 'nera-credit-page' ), 'textarea', __( 'Must contain {Link} once, where the linked name goes. Leave blank to use the default.', 'nera-credit-page' ) ),
+				array(
+					'rows'              => 3,
+					'conditional_logic' => $privacy_on,
+				)
+			),
+			array_merge(
+				self::copy( 'privacy_link_label', __( 'Privacy section link label', 'nera-credit-page' ), 'text', __( 'The linked name that replaces {Link}. Leave blank to use the default.', 'nera-credit-page' ) ),
+				array( 'conditional_logic' => $privacy_on )
 			),
 			array(
 				'key'          => 'field_ncp_client_name',
@@ -441,6 +466,20 @@ final class Fields {
 			return $valid;
 		}
 		return __( 'The case study URL must be a full https:// address.', 'nera-credit-page' );
+	}
+
+	/**
+	 * The privacy section text needs exactly one {Link}; blank falls back to the default text.
+	 *
+	 * @param mixed $valid Current result.
+	 * @param mixed $value Submitted value.
+	 * @return mixed
+	 */
+	public static function validate_privacy_text( $valid, $value ) {
+		if ( true !== $valid || ! is_string( $value ) || '' === trim( $value ) || 1 === substr_count( $value, PrivacyCredit::LINK_TOKEN ) ) {
+			return $valid;
+		}
+		return __( 'Include {Link} once, where the linked name goes.', 'nera-credit-page' );
 	}
 
 	/**

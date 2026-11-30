@@ -16,6 +16,8 @@ final class PrivacyCredit {
 
 	const HEADING = 'who built this website';
 
+	const LINK_TOKEN = '{Link}';
+
 	/**
 	 * Whether the privacy section switch is on. Never saved is off.
 	 *
@@ -83,8 +85,8 @@ final class PrivacyCredit {
 
 	/**
 	 * Whether rendered HTML already holds the section: a link to the credit page path (relative or
-	 * absolute, trailing slash optional), or an h2–h6 reading "Who built this website" (any case,
-	 * trailing punctuation ignored). Block classes are not part of the test.
+	 * absolute, trailing slash optional), or an h2–h6 reading "Who built this website" or the saved
+	 * section heading (any case, trailing punctuation ignored). Block classes are not part of the test.
 	 *
 	 * @param string $html Rendered HTML.
 	 * @return bool
@@ -102,17 +104,28 @@ final class PrivacyCredit {
 			}
 		}
 
+		$match = array_filter( array_unique( array( self::HEADING, self::normalise_heading( Content::get( 'privacy_heading' ) ) ) ), 'strlen' );
 		if ( preg_match_all( '/<h([2-6])\b[^>]*>(.*?)<\/h\1>/is', $html, $headings ) ) {
 			foreach ( $headings[2] as $inner ) {
-				$text = html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES );
-				$text = strtolower( rtrim( trim( preg_replace( '/\s+/u', ' ', $text ) ), " .!?:;\t\n\r" ) );
-				if ( self::HEADING === $text ) {
+				if ( in_array( self::normalise_heading( $inner ), $match, true ) ) {
 					return true;
 				}
 			}
 		}
 
 		return false;
+	}
+
+	/**
+	 * Heading text for comparison: tags stripped, entities decoded, spaces collapsed, trailing
+	 * punctuation dropped, lower case.
+	 *
+	 * @param string $html Heading HTML or text.
+	 * @return string
+	 */
+	private static function normalise_heading( $html ) {
+		$text = html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES );
+		return strtolower( rtrim( trim( preg_replace( '/\s+/u', ' ', $text ) ), " .!?:;\t\n\r" ) );
 	}
 
 	/**
@@ -147,13 +160,14 @@ final class PrivacyCredit {
 	 * @return string
 	 */
 	public static function section_html() {
-		$link = '<strong><a href="' . esc_url( self::credit_url() ) . '">' . esc_html__( 'Nera Marketing', 'nera-credit-page' ) . '</a></strong>';
+		$link = '<strong><a href="' . esc_url( self::credit_url() ) . '">' . esc_html( Content::get( 'privacy_link_label' ) ) . '</a></strong>';
+		$text = esc_html( Content::get( 'privacy_text' ) );
+		$at   = strpos( $text, self::LINK_TOKEN );
+		if ( false !== $at ) {
+			$text = substr_replace( $text, $link, $at, strlen( self::LINK_TOKEN ) );
+		}
 
-		return '<h2 class="wp-block-heading">' . esc_html__( 'Who built this website.', 'nera-credit-page' ) . '</h2>'
-			. '<p class="wp-block-paragraph">' . sprintf(
-				/* translators: %s: linked agency name. */
-				esc_html__( 'This website was designed and built by %s. You can read more on our website credits page.', 'nera-credit-page' ),
-				$link
-			) . '</p>';
+		return '<h2 class="wp-block-heading">' . esc_html( Content::get( 'privacy_heading' ) ) . '</h2>'
+			. '<p class="wp-block-paragraph">' . $text . '</p>';
 	}
 }
