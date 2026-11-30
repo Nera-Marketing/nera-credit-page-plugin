@@ -21,7 +21,7 @@ final class Content {
 	/**
 	 * Fields that show their default when saved blank, so the page never loses them.
 	 */
-	const REQUIRED = array( 'hero_heading', 'seo_title', 'seo_description' );
+	const REQUIRED = array( 'hero_heading', 'seo_title', 'seo_description', 'privacy_heading', 'privacy_text', 'privacy_link_label' );
 
 	/**
 	 * Registered layouts in picker order: slug => name and thumbnail file in assets/layout-thumbs/.
@@ -68,7 +68,7 @@ final class Content {
 			'address'             => '',
 			'about_eyebrow'       => '',
 			'about_heading'       => 'About Nera Marketing',
-			'about_body'          => 'At Nera Marketing we build and grow ecommerce platforms for businesses that sell at volume, where payments, regulation and complex integrations have to be right. We create online stores, fully custom platforms, competition websites and web apps. Every platform is built to hold up at peak, get found in Google and AI search, and turn visitors into sales. Once it is live, we keep it fast, secure and improving, so it sells more as your business scales. We have generated over £20M in revenue for more than 500 clients.',
+			'about_body'          => 'At Nera Marketing we build and grow ecommerce platforms for businesses that sell at volume, where payments, regulation and complex integrations have to be right. We create online stores, fully custom platforms, competition websites and web apps. Every platform is built to hold up at peak, get found in Google and AI search, and turn visitors into sales. Once it is live, we keep it fast, secure and improving, so it sells more as your business scales.',
 			'built_eyebrow'       => '',
 			'built_heading'       => 'What we built for {Client}',
 			'built_body'          => '{Client} sells entries online at volume. The platform has to take payments reliably, follow UK competition rules and stay fast when a draw closes. Every build includes custom ticketing, a free entry route, a skills question, countdown timers, draw randomisation and GDPR tools. {Client} owns the platform outright.',
@@ -106,6 +106,9 @@ final class Content {
 			'credit_text'         => '',
 			'credit_badge_label'  => '',
 			'credit_url'          => '',
+			'privacy_heading'     => 'Who built this website.',
+			'privacy_text'        => 'This website was designed and built by {Link}. You can read more on our website credits page.',
+			'privacy_link_label'  => 'Nera Marketing',
 		);
 	}
 
