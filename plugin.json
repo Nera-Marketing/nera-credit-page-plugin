@@ -1,15 +1,15 @@
 {
 	"name": "Nera Credit Page",
 	"slug": "nera-credit-page",
-	"version": "1.3.2",
+	"version": "1.3.3",
 	"homepage": "https://github.com/Nera-Marketing/nera-credit-page-plugin",
-	"download_url": "https://github.com/Nera-Marketing/nera-credit-page-plugin/releases/download/v1.3.2/nera-credit-page-1.3.2.zip",
+	"download_url": "https://github.com/Nera-Marketing/nera-credit-page-plugin/releases/download/v1.3.3/nera-credit-page-1.3.3.zip",
 	"author": "Nera Marketing",
 	"author_homepage": "https://github.com/Nera-Marketing",
 	"requires": "6.0",
 	"tested": "6.8",
 	"requires_php": "7.4",
-	"last_updated": "2026-11-30 08:42:18",
+	"last_updated": "2026-11-30 08:56:18",
 	"upgrade_notice": "Update to the latest release for bug fixes.",
 	"sections": {
 		"description": "<p>Serves the Nera Marketing credit page at the theme's attribution URL while switched on.</p>",
