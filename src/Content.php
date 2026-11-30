@@ -68,7 +68,7 @@ final class Content {
 			'address'             => '',
 			'about_eyebrow'       => '',
 			'about_heading'       => 'About Nera Marketing',
-			'about_body'          => 'At Nera Marketing we build and grow ecommerce platforms for businesses that sell at volume, where payments, regulation and complex integrations have to be right. We create online stores, fully custom platforms, competition websites and web apps. Every platform is built to hold up at peak, get found in Google and AI search, and turn visitors into sales. Once it is live, we keep it fast, secure and improving, so it sells more as your business scales. We have generated over £20M in revenue for more than 500 clients.',
+			'about_body'          => 'At Nera Marketing we build and grow ecommerce platforms for businesses that sell at volume, where payments, regulation and complex integrations have to be right. We create online stores, fully custom platforms, competition websites and web apps. Every platform is built to hold up at peak, get found in Google and AI search, and turn visitors into sales. Once it is live, we keep it fast, secure and improving, so it sells more as your business scales.',
 			'built_eyebrow'       => '',
 			'built_heading'       => 'What we built for {Client}',
 			'built_body'          => '{Client} sells entries online at volume. The platform has to take payments reliably, follow UK competition rules and stay fast when a draw closes. Every build includes custom ticketing, a free entry route, a skills question, countdown timers, draw randomisation and GDPR tools. {Client} owns the platform outright.',
