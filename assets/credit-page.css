@@ -423,8 +423,12 @@
 	letter-spacing: -0.035em;
 }
 
+/* The last heading line is an outline: transparent fill, stroke in the hero text colour. The
+   fill needs !important to beat the brand accent rule above. */
 .ncp-layout-statement .ncp-hero__title .text-primary {
 	display: block;
+	color: transparent !important;
+	-webkit-text-stroke: 1.5px var(--ncp-cta-text, var(--ncp-on-brand));
 }
 
 .ncp-layout-statement .ncp-hero__intro {
