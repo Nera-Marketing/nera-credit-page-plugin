@@ -52,6 +52,17 @@ final class PrivacyCredit {
 	}
 
 	/**
+	 * Whether the page is built with Page Components, whose text never passes through the_content.
+	 *
+	 * @param int $id Post id.
+	 * @return bool
+	 */
+	public static function uses_page_components( $id ) {
+		$rows = get_post_meta( (int) $id, 'page_components', true );
+		return is_array( $rows ) ? count( $rows ) > 0 : (int) $rows > 0;
+	}
+
+	/**
 	 * Some themes run the_content outside the loop, so the page is matched by id rather than loop state.
 	 *
 	 * @param string $content Post content.
