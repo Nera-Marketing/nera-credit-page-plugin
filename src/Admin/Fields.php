@@ -164,7 +164,7 @@ final class Fields {
 				'label'         => __( 'Add credit section to privacy policy', 'nera-credit-page' ),
 				'name'          => 'ncp_privacy_credit',
 				'type'          => 'true_false',
-				'instructions'  => __( 'On: the privacy policy page ends with a short section linking to the credit page, unless its content already links there or has a heading matching the section heading. Works only while "Enable credit page" is on.', 'nera-credit-page' ),
+				'instructions'  => __( 'On: the privacy policy page ends with a short section linking to the credit page, unless its content already links there or has a heading matching the section heading. Works only while "Enable credit page" is on, and only when the privacy page\'s text is in its main editor; for a page built with Page Components, add the section by hand.', 'nera-credit-page' ),
 				'default_value' => 0,
 				'ui'            => 1,
 			),
@@ -422,6 +422,17 @@ final class Fields {
 		$title = get_the_title( $id );
 		$title = '' === $title ? '#' . $id : $title;
 		$page  = '<a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( $title ) . '</a>';
+
+		if ( PrivacyCredit::uses_page_components( $id ) ) {
+			$edit             = get_edit_post_link( $id, 'raw' );
+			$field['message'] = esc_html__( 'Built with Page Components: the section is not added automatically. Add it by hand to the page\'s text component.', 'nera-credit-page' )
+				. ( $edit ? ' <a href="' . esc_url( $edit ) . '">' . sprintf(
+					/* translators: %s: privacy page title. */
+					esc_html__( 'Edit %s', 'nera-credit-page' ),
+					esc_html( $title )
+				) . '</a>' : '' );
+			return $field;
+		}
 
 		if ( PrivacyCredit::is_present( PrivacyCredit::privacy_html( $id ) ) ) {
 			$edit             = get_edit_post_link( $id, 'raw' );
