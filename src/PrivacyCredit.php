@@ -161,7 +161,11 @@ final class PrivacyCredit {
 	 */
 	public static function section_html() {
 		$link = '<strong><a href="' . esc_url( self::credit_url() ) . '">' . esc_html( Content::get( 'privacy_link_label' ) ) . '</a></strong>';
-		$text = esc_html( Content::get( 'privacy_text' ) );
+		$text = Content::get( 'privacy_text' );
+		if ( 1 !== substr_count( $text, self::LINK_TOKEN ) ) {
+			$text = Content::defaults()['privacy_text'];
+		}
+		$text = esc_html( $text );
 		$at   = strpos( $text, self::LINK_TOKEN );
 		if ( false !== $at ) {
 			$text = substr_replace( $text, $link, $at, strlen( self::LINK_TOKEN ) );
