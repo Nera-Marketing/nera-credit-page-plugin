@@ -9,11 +9,14 @@
 	--ncp-on-brand: #fff;
 	--ncp-surface: var(--color-surface, var(--color-background, #fff));
 	--ncp-text: var(--color-text-primary, #111);
+	--ncp-accent-ink: var(--ncp-text);
 }
 
 @supports (color: oklch(from red round(1.1 - l) 0 0)) {
 	.nera-credit-page {
 		--ncp-on-brand: oklch(from var(--color-primary) round(1.1 - l) 0 0);
+		/* A greyscale text colour with no hue, so mixing keeps the brand hue. */
+		--ncp-accent-ink: oklch(from var(--ncp-text) l 0 none);
 	}
 }
 
@@ -67,28 +70,44 @@
 	margin: 0;
 }
 
-/* CTA text colour: only when the editor sets one (class on main), so the default keeps the
-   theme's white text. Unlayered, so these beat the bundle's utility classes. Statement's CTA
-   band is dark, not the brand colour, so there the colour goes to the hero instead. */
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-cta__title,
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-cta__subtitle {
-	color: var(--ncp-cta-text);
+/* Brand accent text. CSS cannot read the page ground, so the brand colour is mixed toward the
+   theme's own text colour: lighter on a dark theme, darker on a light one. A 65% brand share
+   keeps 4.5:1 for light, mid and dark brand colours on light and dark grounds alike. The theme
+   forces a.text-primary and a.text-text-secondary with !important. */
+.nera-credit-page .text-primary,
+.nera-credit-page .ncp-faq__q:hover,
+.nera-credit-page .ncp-bar a:hover {
+	color: color-mix(in oklch, var(--color-primary) 65%, var(--ncp-accent-ink)) !important;
+}
+
+/* Guide and Imprint CTA band sits on the brand colour: its text takes the CTA text colour when
+   the editor sets one, else the derived on-brand colour. Unlayered, so these beat the bundle's
+   utility classes. Statement's CTA band is dark, not the brand colour. */
+.nera-credit-page:not(.ncp-layout-statement) .ncp-cta__title,
+.nera-credit-page:not(.ncp-layout-statement) .ncp-cta__subtitle {
+	color: var(--ncp-cta-text, var(--ncp-on-brand));
 }
 
 /* The theme forces a.text-white with !important. */
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-btn--ghost {
-	color: var(--ncp-cta-text) !important;
-	border-color: color-mix(in srgb, var(--ncp-cta-text) 40%, transparent);
+.nera-credit-page:not(.ncp-layout-statement) .ncp-btn--ghost {
+	color: var(--ncp-cta-text, var(--ncp-on-brand)) !important;
+	border-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-btn--ghost:hover {
-	border-color: var(--ncp-cta-text);
+.nera-credit-page:not(.ncp-layout-statement) .ncp-btn--ghost:hover {
+	border-color: currentColor;
 }
 
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-btn--primary,
-.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-btn--primary:hover {
+/* No :hover qualifier, so this also beats the bundle's hover:bg-surface/90 (transparent when the
+   theme defines no surface token) and the accent text rule. */
+.nera-credit-page:not(.ncp-layout-statement) .ncp-cta .ncp-btn--primary {
+	background-color: var(--ncp-surface);
+	color: var(--ncp-text) !important;
+}
+
+.nera-credit-page.ncp-has-cta-text:not(.ncp-layout-statement) .ncp-cta .ncp-btn--primary {
 	background-color: var(--ncp-cta-text);
-	color: var(--color-primary);
+	color: var(--color-primary) !important;
 	border-color: var(--ncp-cta-text);
 }
 
@@ -379,6 +398,11 @@
 .ncp-layout-statement .ncp-hero,
 .ncp-layout-statement .ncp-hero * {
 	color: var(--ncp-cta-text, var(--ncp-on-brand));
+}
+
+/* Beats the brand accent rule, which carries !important; the hero ground is the brand colour itself. */
+.ncp-layout-statement .ncp-hero .text-primary {
+	color: var(--ncp-cta-text, var(--ncp-on-brand)) !important;
 }
 
 .ncp-layout-statement .ncp-hero__badge {
